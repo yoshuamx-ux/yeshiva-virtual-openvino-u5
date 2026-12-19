@@ -167,11 +167,19 @@ class H(BaseHTTPRequestHandler):
         fmt = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True)
         raw = pipe.generate(fmt, max_new_tokens=180)
         clean = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).replace("<think>", "").replace("</think>", "").strip()
+        en_razonamiento = any(k in clean.lower() for k in ["okay, the user", "let me ", "first, i need", "i should check", "the user is asking", "the user's provided"])
+        if not clean or en_razonamiento:
+            modo = "recuperacion_extractiva_explicita"
+            resumen_frags = " | ".join(f"[{f['libro']} p.{f['pagina']}] {f['texto'][:220].strip()}..." for f in frags)
+            resp_final = f"Modo extractivo fundamentado (el modelo local 0.6B emitió razonamiento interno en inglés): {resumen_frags}"
+        else:
+            modo = "openvino_rag"
+            resp_final = clean
         lat = round(time.perf_counter() - t0, 3)
         return self._send(200, json.dumps({
             "modelo": "qwen3-0.6b-int8", "dispositivo": "CPU", "intencion": intencion, "nombre": clas["nombre"],
-            "modo": "openvino_rag", "fuentes": [f"{f['libro']} (pág. {f['pagina']}, bm25={f['bm25']})" for f in frags],
-            "videos": videos, "latencia_s": lat, "respuesta": clean
+            "modo": modo, "fuentes": [f"{f['libro']} (pág. {f['pagina']}, bm25={f['bm25']})" for f in frags],
+            "videos": videos, "latencia_s": lat, "respuesta": resp_final
         }, ensure_ascii=False))
 
 
