@@ -1,0 +1,7 @@
+{
+"inicio":{"titulo":"Primeros pasos","orientacion":"Empieza con la guía de inicio. Identifica los temas básicos y elige un estudio corto antes de continuar.","practica":"Anota un tema por estudiar y una duda que quieras aclarar.","ids":["DOC-INICIO","DOC-GUIA","VID-ALEF"]},
+"emuna":{"titulo":"Emuná y Bitajón","orientacion":"Revisa el apartado del curso Alef en la guía y elige un video de esa serie. Continúa después con el siguiente paso propuesto en la guía.","practica":"Escribe una idea del estudio con tus palabras y señala qué pregunta te dejó.","ids":["DOC-GUIA","VID-ALEF","VID-BET"]},
+"leyes":{"titulo":"Siete Leyes Universales","orientacion":"Comienza con el apartado Las Leyes Universales de la página de inicio. Usa el curso Bet para continuar el estudio general.","practica":"Escoge un tema del índice y prepara una pregunta para el maestro.","ids":["DOC-INICIO","VID-BET","DOC-GUIA"]},
+"etica":{"titulo":"Ética y cualidades","orientacion":"La guía ubica Orjot Tzadikim después de la formación básica. Si es tu primer estudio, revisa primero la secuencia inicial.","practica":"Anota una cualidad que quieras estudiar y busca una definición en la clase.","ids":["DOC-GUIA","VID-HEI"]},
+"parasha":{"titulo":"Estudio de parashá","orientacion":"Puedes estudiar una clase archivada. Para determinar la porción de una semana concreta, verifica primero el calendario con el maestro.","practica":"Localiza qué pregunta aborda la clase y cómo se relaciona con la lectura.","ids":["VID-KORAJ"]}
+}

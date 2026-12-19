@@ -1,0 +1,101 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "Orientador Yeshiva Noajida",
+      "version": "0.1.0",
+      "description": "Núcleo de consulta y modo local; modelos externos no incluidos."
+    }
+  },
+  "components": [
+    {
+      "type": "platform",
+      "name": "Python",
+      "version": "3.12.16",
+      "description": "Intérprete usado para generar el inventario. La base no usa dependencias de terceros."
+    },
+    {
+      "type": "file",
+      "name": "motor.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d85c63053823c6849c470f446a426370d27546626f8aed32e15e2fd1903a0209"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "servidor.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa03a1c3e53f2509ca3023e5af571aaae785a11dca22875fc2e6a0aa81859334"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "catalogo/fuentes.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0f9796ff33c60edb53fce1968802ee9d23c3f3e5dd0fccac3cfce77bc39d9d3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "catalogo/rutas.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfff4f45eb300d463fc90caf6e3f56b13238af77f1b016d082719d7441e6b4f6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "web/index.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3575be0613aab173866f9aff9a5f6160097a60337acc96c3f651d58af71c952"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "web/app.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c14ef8111d8b31ee7fdb3f4bc459fcf4bfe3d012e3ce4dd9504221ad026cc9fd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "web/estilo.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d0611bae7833160d38d9f148415f89364726248f56e11bb9331b5850273b4e0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "U5/politica.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fed31bbb8bb3fd22ffc69d87af4efc4c89d7a5af46e51f3947682672f751d7c0"
+        }
+      ]
+    }
+  ]
+}

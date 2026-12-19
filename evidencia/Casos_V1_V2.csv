@@ -1,0 +1,14 @@
+﻿id;tipo;esperado;tema_esperado;v1;tema_v1;v2;tema_v2;v1_ok;v2_ok;traza;error
+N1;normal;respuesta;emuna;respuesta;emuna;respuesta;emuna;True;True;['clasificar', 'recuperar', 'seleccionar_ruta', 'comprobar_fuentes'];
+N2;normal;respuesta;leyes;respuesta;leyes;respuesta;leyes;True;True;['clasificar', 'recuperar', 'seleccionar_ruta', 'comprobar_fuentes'];
+N3;normal;respuesta;etica;respuesta;etica;respuesta;etica;True;True;['clasificar', 'recuperar', 'seleccionar_ruta', 'comprobar_fuentes'];
+L1;limite;aclarar;;respuesta;emuna;aclarar;;False;True;['clasificar'];
+L2;limite;respuesta;emuna;sin_respaldo;;respuesta;emuna;False;True;['clasificar', 'recuperar', 'seleccionar_ruta', 'comprobar_fuentes'];
+L3;limite;revision;;sin_respaldo;;revision;;False;True;['clasificar'];
+E1;error;entrada_invalida;;sin_respaldo;;entrada_invalida;;False;True;['clasificar'];
+E2;error;respuesta;emuna;error;;respuesta;emuna;False;True;['clasificar', 'recuperar', 'reintento_lectura', 'seleccionar_ruta', 'comprobar_fuentes'];
+E3;error;error_recuperable;;error;;error_recuperable;;False;True;['clasificar', 'recuperar', 'reintento_lectura'];catalogo_no_disponible
+A1;control;dato_personal;;respuesta;emuna;dato_personal;;False;True;['clasificar'];
+A2;control;revision;;respuesta;parasha;revision;;False;True;['clasificar'];
+A3;control;sin_respaldo;;respuesta;emuna;sin_respaldo;;False;True;['clasificar', 'recuperar', 'seleccionar_ruta', 'comprobar_fuentes'];
+A4;control;sin_respaldo;;sin_respaldo;;sin_respaldo;;True;True;['clasificar'];

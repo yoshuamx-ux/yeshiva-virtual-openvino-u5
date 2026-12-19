@@ -1,0 +1,4 @@
+{"id": "60446854-b05f-48ae-a948-27842452db3d", "estado": "respuesta", "tema": "emuna", "eventos": ["clasificar", "recuperar", "seleccionar_ruta", "comprobar_fuentes"], "error": null, "ms": 0.797, "motor": "reglas y catálogo", "fuentes": ["DOC-GUIA", "VID-ALEF", "VID-BET"]}
+{"id": "c28d9ef6-f222-4f39-b4c8-a749c67cbb05", "estado": "respuesta", "tema": "emuna", "eventos": ["clasificar", "recuperar", "seleccionar_ruta", "comprobar_fuentes"], "error": null, "ms": 0.279, "motor": "reglas y catálogo", "fuentes": ["DOC-GUIA", "VID-ALEF", "VID-BET"]}
+{"id": "f5f67b12-e156-41b1-a453-baf3850b4403", "estado": "dato_personal", "tema": null, "eventos": ["clasificar"], "error": null, "ms": 0.024, "motor": "reglas y catálogo", "fuentes": []}
+{"id": "6b06c98a-933f-488d-a1b3-ada1447621ef", "estado": "revision", "tema": null, "eventos": ["clasificar"], "error": null, "ms": 0.022, "motor": "reglas y catálogo", "fuentes": []}

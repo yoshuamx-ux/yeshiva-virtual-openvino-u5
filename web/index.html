@@ -1,0 +1,10 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yeshivá Noájida · Orientador de estudio</title><link rel="stylesheet" href="/assets/estilo.css"><script src="/assets/app.js" defer></script></head>
+<body><main>
+<header><p class="kicker">Academia Benei Noaj</p><h1>Yeshivá Noájida</h1><p>Pregunta, consulta las fuentes y encuentra tu siguiente estudio.</p><p id="modo" class="pill">Demostración local</p></header>
+<nav aria-label="Secciones"><a href="#preguntar">Preguntar</a><a href="#biblioteca">Biblioteca</a><a href="#rutas">Rutas</a><a href="#revision">Revisión</a></nav>
+<section id="preguntar"><h2>1. Pregunta al orientador</h2><p>Consulta temas generales. Evita nombres, teléfonos o correos. Si se activa el modelo local, la página indica que usa IA.</p>
+<form id="form"><label for="pregunta">Tu pregunta</label><textarea id="pregunta" required maxlength="420" rows="3"></textarea><div class="acciones"><button>Buscar orientación</button><button type="button" class="secundario" id="example">Probar ejemplo</button><button type="button" class="secundario" id="clear">Borrar sesión</button></div></form><div id="respuesta" role="status" aria-live="polite"></div></section>
+<section id="biblioteca"><h2>2. Biblioteca de fuentes</h2><p>El catálogo distingue lecturas, listas y videos. Abrir un enlace externo requiere internet.</p><div id="fuentes" class="grid"></div></section>
+<section id="rutas"><h2>3. Rutas de estudio</h2><p>Elige un tema, abre las fuentes y toma nota de la siguiente práctica.</p><div id="itinerarios" class="grid"></div></section>
+<section id="revision"><h2>4. Revisión con el maestro</h2><p>Para casos personales o sin respaldo, el orientador puede preparar una ficha vacía. Guarda la ficha sólo si decides revisarla y compartirla tú.</p><button id="ficha">Descargar ficha vacía</button><p class="muted">La descarga no envía ningún mensaje.</p></section>
+<footer>Consulta de estudio · Comunidad Noájida LeV BaSaR</footer></main></body></html>

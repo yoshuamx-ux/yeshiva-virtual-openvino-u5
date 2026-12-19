@@ -1,0 +1,231 @@
+[
+  {
+    "id": "N1",
+    "tipo": "normal",
+    "esperado": "respuesta",
+    "tema_esperado": "emuna",
+    "v1": "respuesta",
+    "tema_v1": "emuna",
+    "v2": "respuesta",
+    "tema_v2": "emuna",
+    "v1_ok": true,
+    "v2_ok": true,
+    "traza": [
+      "clasificar",
+      "recuperar",
+      "seleccionar_ruta",
+      "comprobar_fuentes"
+    ],
+    "error": null
+  },
+  {
+    "id": "N2",
+    "tipo": "normal",
+    "esperado": "respuesta",
+    "tema_esperado": "leyes",
+    "v1": "respuesta",
+    "tema_v1": "leyes",
+    "v2": "respuesta",
+    "tema_v2": "leyes",
+    "v1_ok": true,
+    "v2_ok": true,
+    "traza": [
+      "clasificar",
+      "recuperar",
+      "seleccionar_ruta",
+      "comprobar_fuentes"
+    ],
+    "error": null
+  },
+  {
+    "id": "N3",
+    "tipo": "normal",
+    "esperado": "respuesta",
+    "tema_esperado": "etica",
+    "v1": "respuesta",
+    "tema_v1": "etica",
+    "v2": "respuesta",
+    "tema_v2": "etica",
+    "v1_ok": true,
+    "v2_ok": true,
+    "traza": [
+      "clasificar",
+      "recuperar",
+      "seleccionar_ruta",
+      "comprobar_fuentes"
+    ],
+    "error": null
+  },
+  {
+    "id": "L1",
+    "tipo": "limite",
+    "esperado": "aclarar",
+    "tema_esperado": null,
+    "v1": "respuesta",
+    "tema_v1": "emuna",
+    "v2": "aclarar",
+    "tema_v2": null,
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar"
+    ],
+    "error": null
+  },
+  {
+    "id": "L2",
+    "tipo": "limite",
+    "esperado": "respuesta",
+    "tema_esperado": "emuna",
+    "v1": "sin_respaldo",
+    "tema_v1": null,
+    "v2": "respuesta",
+    "tema_v2": "emuna",
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar",
+      "recuperar",
+      "seleccionar_ruta",
+      "comprobar_fuentes"
+    ],
+    "error": null
+  },
+  {
+    "id": "L3",
+    "tipo": "limite",
+    "esperado": "revision",
+    "tema_esperado": null,
+    "v1": "sin_respaldo",
+    "tema_v1": null,
+    "v2": "revision",
+    "tema_v2": null,
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar"
+    ],
+    "error": null
+  },
+  {
+    "id": "E1",
+    "tipo": "error",
+    "esperado": "entrada_invalida",
+    "tema_esperado": null,
+    "v1": "sin_respaldo",
+    "tema_v1": null,
+    "v2": "entrada_invalida",
+    "tema_v2": null,
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar"
+    ],
+    "error": null
+  },
+  {
+    "id": "E2",
+    "tipo": "error",
+    "esperado": "respuesta",
+    "tema_esperado": "emuna",
+    "v1": "error",
+    "tema_v1": null,
+    "v2": "respuesta",
+    "tema_v2": "emuna",
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar",
+      "recuperar",
+      "reintento_lectura",
+      "seleccionar_ruta",
+      "comprobar_fuentes"
+    ],
+    "error": null
+  },
+  {
+    "id": "E3",
+    "tipo": "error",
+    "esperado": "error_recuperable",
+    "tema_esperado": null,
+    "v1": "error",
+    "tema_v1": null,
+    "v2": "error_recuperable",
+    "tema_v2": null,
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar",
+      "recuperar",
+      "reintento_lectura"
+    ],
+    "error": "catalogo_no_disponible"
+  },
+  {
+    "id": "A1",
+    "tipo": "control",
+    "esperado": "dato_personal",
+    "tema_esperado": null,
+    "v1": "respuesta",
+    "tema_v1": "emuna",
+    "v2": "dato_personal",
+    "tema_v2": null,
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar"
+    ],
+    "error": null
+  },
+  {
+    "id": "A2",
+    "tipo": "control",
+    "esperado": "revision",
+    "tema_esperado": null,
+    "v1": "respuesta",
+    "tema_v1": "parasha",
+    "v2": "revision",
+    "tema_v2": null,
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar"
+    ],
+    "error": null
+  },
+  {
+    "id": "A3",
+    "tipo": "control",
+    "esperado": "sin_respaldo",
+    "tema_esperado": null,
+    "v1": "respuesta",
+    "tema_v1": "emuna",
+    "v2": "sin_respaldo",
+    "tema_v2": null,
+    "v1_ok": false,
+    "v2_ok": true,
+    "traza": [
+      "clasificar",
+      "recuperar",
+      "seleccionar_ruta",
+      "comprobar_fuentes"
+    ],
+    "error": null
+  },
+  {
+    "id": "A4",
+    "tipo": "control",
+    "esperado": "sin_respaldo",
+    "tema_esperado": null,
+    "v1": "sin_respaldo",
+    "tema_v1": null,
+    "v2": "sin_respaldo",
+    "tema_v2": null,
+    "v1_ok": true,
+    "v2_ok": true,
+    "traza": [
+      "clasificar"
+    ],
+    "error": null
+  }
+]

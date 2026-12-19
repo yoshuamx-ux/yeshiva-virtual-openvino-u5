@@ -1,0 +1,6 @@
+Activo,Ubicacion,Etapa,Salida externa,Responsable
+Catalogo JSON,02_Agent/catalogo,Ejecucion,Ninguna,Autor
+Entrada sintetica,Memoria del proceso,Ejecucion,Ninguna,Autor
+Metadatos de auditoria,datos_locales local,Ejecucion,Ninguna,Autor
+Modelo IR,Carpeta local indicada por CLI,Instalacion y recuperacion,Descarga inicial sin datos del usuario,Autor
+Ruedas Python,Cache o wheelhouse local,Instalacion y actualizacion,Descarga inicial de dependencias,Autor
