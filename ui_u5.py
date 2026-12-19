@@ -41,9 +41,9 @@ class H(BaseHTTPRequestHandler):
         try:
             fmt = tok.apply_chat_template([{"role":"user","content":prompt}], add_generation_prompt=True, enable_thinking=False)
         except Exception:
-            fmt = "/no_think\n" + prompt
+            fmt = tok.apply_chat_template([{"role":"user","content":"/no_think\n" + prompt}], add_generation_prompt=True)
         t0 = time.perf_counter()
-        raw_out = pipe.generate(fmt, max_new_tokens=200)
+        raw_out = pipe.generate(fmt, max_new_tokens=280)
         out = re.sub(r"<think>.*?</think>", "", raw_out, flags=re.S).replace("<think>", "").replace("</think>", "").strip()
         lat = round(time.perf_counter() - t0, 3)
         return self._send(200, json.dumps({"modelo":"qwen3-0.6b-int4","dispositivo":"CPU","fuentes":fuentes_rel,"latencia_s":lat,"respuesta":out}, ensure_ascii=False))
