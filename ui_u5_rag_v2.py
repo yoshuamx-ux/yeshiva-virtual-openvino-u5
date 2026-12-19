@@ -27,6 +27,38 @@ STOPWORDS = {
     "este", "son", "fue", "hay", "por", "del", "las", "los", "existe", "diferencia",
 }
 
+HTML = """<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Yeshivá Virtual Breslev — U5 RAG V2 (OpenVINO INT8)</title>
+<style>
+:root{--navy:#101F36;--inst:#203A59;--gold:#B58A3B;--ivory:#FFFDF6}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--ivory);color:#1f2328;margin:0;padding:20px}
+.card{max-width:880px;margin:auto;background:#fff;border:1px solid #d0d7de;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(16,31,54,.08)}
+.hdr{background:var(--navy);color:#fff;padding:20px 24px;border-bottom:4px solid var(--gold)}
+.hdr h2{margin:0;font-size:20px}.hdr p{margin:4px 0 0;font-size:13px;color:#E5C582}
+.body{padding:22px 24px}.row{display:flex;gap:10px;margin-bottom:14px}
+input{flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px}
+button{padding:10px 18px;background:var(--inst);color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600}
+.box{background:var(--ivory);border:1px solid #cbd5e1;border-left:4px solid var(--gold);border-radius:6px;padding:16px;text-align:justify;line-height:1.6}
+.meta{font-size:12px;color:#475569;margin-top:10px}
+details{margin-top:10px;font-size:12px}
+</style></head><body><div class="card">
+<div class="hdr"><h2>ב"ה · Yeshivá Virtual — Comunidad Noájida Breslev (LeV BaSaR)</h2>
+<p>Unidad 5 · RAG V2 OpenVINO (qwen3-0.6b-int8 en CPU) + BM25 SQLite FTS5</p></div>
+<div class="body">
+<div class="row"><input id="q" dir="auto" value="¿Qué es la Emuná?" onkeydown="if(event.key==='Enter')run()"><button onclick="run()">Consultar Localmente</button></div>
+<div class="box" id="out">Listo para inferencia 100% local sin conexión a Internet.</div>
+</div></div><script>
+async function run(){
+  document.getElementById('out').innerHTML='Consultando biblioteca local e infiriendo con OpenVINO INT8...';
+  const r=await fetch('/api/u5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pregunta:document.getElementById('q').value})});
+  const d=await r.json();
+  let h=`<p>${d.respuesta}</p>`;
+  if(d.fuentes && d.fuentes.length){h+=`<strong>Fuentes documentales (BM25):</strong><ul>`+d.fuentes.map(f=>`<li>${f}</li>`).join('')+`</ul>`;}
+  if(d.videos && d.videos.length){h+=`<strong>Videos relacionados:</strong><ul>`+d.videos.map(v=>`<li>[${v.grupo}] <a href="${v.url}" target="_blank">${v.titulo}</a></li>`).join('')+`</ul>`;}
+  document.getElementById('out').innerHTML=`<div>${h}</div><div class="meta"><strong>Modelo:</strong> ${d.modelo||'reglas'} | <strong>Dispositivo:</strong> ${d.dispositivo||'CPU'} | <strong>Intención:</strong> ${d.intencion} | <strong>Modo:</strong> ${d.modo} | <strong>Latencia:</strong> ${d.latencia_s} s</div><details><summary>Ver detalle técnico JSON</summary><pre>${JSON.stringify(d,null,2)}</pre></details>`;
+}
+</script></body></html>"""
+
 
 def clasificar_intencion(texto: str) -> dict:
     t = (texto or "").strip()
@@ -89,6 +121,11 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(b)))
         self.end_headers()
         self.wfile.write(b)
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            return self._send(200, HTML, "text/html; charset=utf-8")
+        return self._send(404, '{"error":"not_found"}')
 
     def do_POST(self):
         if self.path != "/api/u5":
