@@ -168,10 +168,11 @@ class H(BaseHTTPRequestHandler):
         raw = pipe.generate(fmt, max_new_tokens=180)
         clean = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).replace("<think>", "").replace("</think>", "").strip()
         en_razonamiento = any(k in clean.lower() for k in ["okay, the user", "let me ", "first, i need", "i should check", "the user is asking", "the user's provided"])
-        if not clean or en_razonamiento:
+        fallo_enum = (intencion == "enumeracion" and len(re.findall(r"(?:^|\n|\s)[1-7][.)]", clean)) < 5)
+        if not clean or en_razonamiento or fallo_enum:
             modo = "recuperacion_extractiva_explicita"
-            resumen_frags = " | ".join(f"[{f['libro']} p.{f['pagina']}] {f['texto'][:220].strip()}..." for f in frags)
-            resp_final = f"Modo extractivo fundamentado (el modelo local 0.6B emitió razonamiento interno en inglés): {resumen_frags}"
+            resumen_frags = " | ".join(f"[{f['libro']} p.{f['pagina']}] {f['texto'][:260].strip()}..." for f in frags)
+            resp_final = f"Extractos documentales pertinentes (modo extractivo): {resumen_frags}"
         else:
             modo = "openvino_rag"
             resp_final = clean
