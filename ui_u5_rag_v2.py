@@ -86,7 +86,11 @@ def clasificar_intencion(texto: str) -> dict:
 
 def _es_editorial(txt: str) -> bool:
     tl = txt.lower()
-    return any(k in tl for k in ["agradecimientos", "patrocinadores", "houston", "cómic", "comic", "isbn", "derechos reservados", "impreso en", "carta al lector", "prefacio"])
+    return any(k in tl for k in [
+        "agradecimientos", "patrocinadores", "houston", "cómic", "comic", "isbn",
+        "derechos reservados", "impreso en", "carta al lector", "prefacio",
+        "¡ayayayay!", "{yo tengo fe", "celebrando pésaj"
+    ])
 
 
 def buscar_fragmentos_relevantes(consulta: str, limite: int = 3) -> list[dict]:
@@ -104,10 +108,11 @@ def buscar_fragmentos_relevantes(consulta: str, limite: int = 3) -> list[dict]:
     for nom, pag, txt, sc in rows:
         if _es_editorial(txt):
             continue
-        filtrados.append({"libro": nom, "pagina": pag, "texto": txt, "bm25": round(sc, 3)})
-        if len(filtrados) >= limite:
-            break
-    return filtrados
+        tl = txt.lower()
+        bonus = -3.0 if any(k in tl for k in ["significa", "es la ", "consiste en", "fe ", "confianza"]) else 0.0
+        filtrados.append({"libro": nom, "pagina": pag, "texto": txt, "bm25": round(sc + bonus, 3)})
+    filtrados.sort(key=lambda x: x["bm25"])
+    return filtrados[:limite]
 
 
 class H(BaseHTTPRequestHandler):
